@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>FraudShield AI | Credit Card Fraud Detection</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/">
+      <i class="bi bi-shield-lock-fill"></i> FraudShield AI
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto gap-2">
+        <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/predict">Predict</a></li>
+        <li class="nav-item"><a class="nav-link" href="/performance">Performance</a></li>
+        <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="home-hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-100">
+      <div class="col-lg-6">
+        <span class="hero-badge mb-3">
+          <i class="bi bi-cpu"></i> Machine Learning Based Security System
+        </span>
+
+        <h1 class="hero-title">
+          Credit Card Fraud Detection Using AI
+        </h1>
+
+        <p class="hero-text">
+          FraudShield AI detects suspicious credit card transactions using machine learning,
+          SMOTE balancing, XGBoost classification, and advanced model evaluation.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="/predict" class="btn btn-primary btn-lg px-4">
+            <i class="bi bi-search"></i> Try Prediction
+          </a>
+
+          <a href="/performance" class="btn btn-outline-light btn-lg px-4">
+            <i class="bi bi-bar-chart-line"></i> View Results
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-6 mt-5 mt-lg-0">
+        <div class="hero-image-card">
+          <img
+            src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1000&q=80"
+            alt="Credit card security"
+            class="img-fluid rounded-4"
+          >
+
+          <div class="model-card">
+            <h3><i class="bi bi-award-fill"></i> Best Model: XGBoost</h3>
+            <p>High fraud recall, excellent ROC-AUC, and very low overfitting gap.</p>
+
+            <div class="row text-center mt-4">
+              <div class="col-4">
+                <h4>99.91%</h4>
+                <small>Accuracy</small>
+              </div>
+              <div class="col-4">
+                <h4>95%</h4>
+                <small>Recall</small>
+              </div>
+              <div class="col-4">
+                <h4>0.0009</h4>
+                <small>Overfit Gap</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="workflow-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge">Project Pipeline</span>
+      <h2 class="section-title">How FraudShield AI Works</h2>
+      <p class="section-subtitle">Complete machine learning workflow from dataset to fraud prediction.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="feature-card">
+          <i class="bi bi-database-fill"></i>
+          <h5>Dataset</h5>
+          <p>Credit card transaction records with fraud and legitimate classes.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="feature-card">
+          <i class="bi bi-sliders"></i>
+          <h5>Preprocessing</h5>
+          <p>Missing values, duplicate removal, scaling, and train-test split.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="feature-card">
+          <i class="bi bi-diagram-3-fill"></i>
+          <h5>SMOTE</h5>
+          <p>Class imbalance handled using Synthetic Minority Over-sampling.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="feature-card">
+          <i class="bi bi-graph-up-arrow"></i>
+          <h5>XGBoost</h5>
+          <p>Best model selected using recall, F1 score, ROC-AUC, and overfitting gap.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-5">
+        <h2 class="section-title text-white">Model Highlights</h2>
+        <p class="text-light">
+          The system compares multiple ML algorithms and selects XGBoost as the best-performing model.
+        </p>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="stat-box">
+              <h3>9</h3>
+              <p>Models Tested</p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="stat-box">
+              <h3>0.8636</h3>
+              <p>F1 Score</p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="stat-box">
+              <h3>0.9998</h3>
+              <p>ROC-AUC</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 FraudShield AI | Credit Card Fraud Detection Using Machine Learning</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/main.js"></script>
+
+</body>
+</html>

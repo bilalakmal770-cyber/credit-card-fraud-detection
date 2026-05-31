@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fraud Prediction</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+
+<style>
+.predict-hero{
+    padding:140px 0 80px;
+    background:linear-gradient(135deg,#020617,#0f172a);
+    color:white;
+}
+
+.predict-card{
+    background:white;
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+.feature-box{
+    background:#f8fafc;
+    padding:25px;
+    border-radius:20px;
+}
+
+.result-box{
+    display:none;
+    padding:30px;
+    border-radius:25px;
+    margin-top:30px;
+    text-align:center;
+}
+
+.result-safe{
+    background:#dcfce7;
+    color:#166534;
+    border:2px solid #22c55e;
+}
+
+.result-danger{
+    background:#fee2e2;
+    color:#991b1b;
+    border:2px solid #ef4444;
+}
+
+.risk-meter{
+    height:18px;
+    background:#e5e7eb;
+    border-radius:30px;
+    overflow:hidden;
+    margin-top:15px;
+}
+
+.risk-bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#22c55e,#facc15,#ef4444);
+    transition:.5s;
+}
+
+.quick-fill{
+    background:#eff6ff;
+    border:1px dashed #0ea5e9;
+    padding:20px;
+    border-radius:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+<div class="container">
+<a class="navbar-brand fw-bold" href="/">
+<i class="bi bi-shield-lock-fill"></i> FraudShield AI
+</a>
+
+<div class="navbar-nav ms-auto">
+<a class="nav-link" href="/">Home</a>
+<a class="nav-link active" href="/predict">Predict</a>
+<a class="nav-link" href="/performance">Performance</a>
+<a class="nav-link" href="/about">About</a>
+<a class="nav-link" href="/contact">Contact</a>
+</div>
+</div>
+</nav>
+
+<section class="predict-hero">
+<div class="container text-center">
+<h1 class="display-4 fw-bold">Transaction Fraud Prediction</h1>
+<p class="lead mt-3">
+Enter transaction feature values to predict whether the transaction is fraudulent or legitimate.
+</p>
+</div>
+</section>
+
+<section class="py-5">
+<div class="container">
+
+<div class="quick-fill mb-4">
+<h5 class="fw-bold">
+<i class="bi bi-lightning-charge-fill"></i> Quick Demo
+</h5>
+<p class="mb-3">
+Use sample values to test the prediction system quickly.
+</p>
+
+<button class="btn btn-success me-2" onclick="fillLegitSample()">
+Fill Legitimate Sample
+</button>
+
+<button class="btn btn-danger" onclick="fillFraudSample()">
+Fill Fraud Sample
+</button>
+</div>
+
+<div class="predict-card">
+
+<h3 class="mb-4">
+<i class="bi bi-credit-card-2-front-fill"></i>
+Transaction Input Form
+</h3>
+
+<form id="predictionForm">
+
+<div class="row g-3 mb-4">
+
+<div class="col-md-6">
+<label class="form-label">Time</label>
+<input type="number" step="any" class="form-control" id="Time" value="0" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Amount</label>
+<input type="number" step="any" class="form-control" id="Amount" value="0" required>
+</div>
+
+</div>
+
+<div class="feature-box">
+
+<h5 class="mb-3">
+PCA Features V1 - V28
+</h5>
+
+<div class="row g-3" id="featuresContainer">
+</div>
+
+</div>
+
+<div class="text-center mt-4">
+
+<button type="submit" class="btn btn-primary btn-lg px-5" id="predictBtn">
+<i class="bi bi-search"></i> Predict Transaction
+</button>
+
+<button type="reset" class="btn btn-outline-secondary btn-lg px-4 ms-2">
+Reset
+</button>
+
+</div>
+
+</form>
+
+<div id="resultBox" class="result-box">
+
+<h2 id="resultTitle"></h2>
+<p id="probabilityText" class="fs-5"></p>
+
+<div class="risk-meter">
+<div class="risk-bar" id="riskBar"></div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<footer class="footer">
+<p>© 2026 FraudShield AI | Real-Time Fraud Prediction</p>
+</footer>
+
+<script>
+const featuresContainer = document.getElementById("featuresContainer");
+
+for(let i = 1; i <= 28; i++){
+    featuresContainer.innerHTML += `
+    <div class="col-md-3">
+        <label class="form-label">V${i}</label>
+        <input type="number" step="any" class="form-control" id="V${i}" value="0" required>
+    </div>
+    `;
+}
+
+function fillLegitSample(){
+    document.getElementById("Time").value = 0;
+    document.getElementById("Amount").value = 149.62;
+
+    const values = [
+        -1.359807, -0.072781, 2.536347, 1.378155, -0.338321,
+        0.462388, 0.239599, 0.098698, 0.363787, 0.090794,
+        -0.551600, -0.617801, -0.991390, -0.311169, 1.468177,
+        -0.470401, 0.207971, 0.025791, 0.403993, 0.251412,
+        -0.018307, 0.277838, -0.110474, 0.066928, 0.128539,
+        -0.189115, 0.133558, -0.021053
+    ];
+
+    for(let i = 1; i <= 28; i++){
+        document.getElementById(`V${i}`).value = values[i-1];
+    }
+}
+
+function fillFraudSample(){
+    document.getElementById("Time").value = 406;
+    document.getElementById("Amount").value = 0.00;
+
+    const values = [
+        -2.312227, 1.951992, -1.609851, 3.997906, -0.522188,
+        -1.426545, -2.537387, 1.391657, -2.770089, -2.772272,
+        3.202033, -2.899907, -0.595222, -4.289254, 0.389724,
+        -1.140747, -2.830056, -0.016822, 0.416956, 0.126911,
+        0.517232, -0.035049, -0.465211, 0.320198, 0.044519,
+        0.177840, 0.261145, -0.143276
+    ];
+
+    for(let i = 1; i <= 28; i++){
+        document.getElementById(`V${i}`).value = values[i-1];
+    }
+}
+
+document.getElementById("predictionForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const btn = document.getElementById("predictBtn");
+    btn.innerHTML = "Predicting...";
+    btn.disabled = true;
+
+    const data = {};
+
+    data["Time"] = document.getElementById("Time").value;
+    data["Amount"] = document.getElementById("Amount").value;
+
+    for(let i = 1; i <= 28; i++){
+        data[`V${i}`] = document.getElementById(`V${i}`).value;
+    }
+
+    try{
+        const response = await fetch("/api/predict", {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        const resultBox = document.getElementById("resultBox");
+        const resultTitle = document.getElementById("resultTitle");
+        const probabilityText = document.getElementById("probabilityText");
+        const riskBar = document.getElementById("riskBar");
+
+        resultBox.style.display = "block";
+
+        if(result.success){
+            const probability = result.probability;
+
+            resultTitle.innerHTML = result.result;
+            probabilityText.innerHTML = `Fraud Probability: <strong>${probability}%</strong>`;
+            riskBar.style.width = probability + "%";
+
+            if(result.prediction === 1){
+                resultBox.className = "result-box result-danger";
+                resultTitle.innerHTML = `<i class="bi bi-exclamation-triangle-fill"></i> ${result.result}`;
+            }else{
+                resultBox.className = "result-box result-safe";
+                resultTitle.innerHTML = `<i class="bi bi-check-circle-fill"></i> ${result.result}`;
+            }
+
+        }else{
+            resultBox.className = "result-box result-danger";
+            resultTitle.innerHTML = "Prediction Error";
+            probabilityText.innerHTML = result.error;
+            riskBar.style.width = "0%";
+        }
+
+    }catch(error){
+        alert("API connection failed. Make sure Flask server is running.");
+    }
+
+    btn.innerHTML = `<i class="bi bi-search"></i> Predict Transaction`;
+    btn.disabled = false;
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/main.js"></script>
+
+</body>
+</html>

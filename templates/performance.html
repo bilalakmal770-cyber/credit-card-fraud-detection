@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Model Performance</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+
+<style>
+.performance-hero{
+    padding:140px 0 80px;
+    background:linear-gradient(135deg,#020617,#0f172a);
+    color:white;
+}
+
+.metric-card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    height:100%;
+}
+
+.metric-card i{
+    font-size:45px;
+    color:#0ea5e9;
+}
+
+.metric-card h2{
+    font-weight:800;
+    color:#0f172a;
+    margin-top:15px;
+}
+
+.metric-card p{
+    color:#64748b;
+}
+
+.winner-card{
+    background:linear-gradient(135deg,#0ea5e9,#2563eb);
+    color:white;
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 20px 40px rgba(37,99,235,.25);
+}
+
+.table-card{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.badge-best{
+    background:#dcfce7;
+    color:#166534;
+    padding:7px 12px;
+    border-radius:30px;
+    font-weight:700;
+}
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+<div class="container">
+<a class="navbar-brand fw-bold" href="/">
+<i class="bi bi-shield-lock-fill"></i> FraudShield AI
+</a>
+
+<div class="navbar-nav ms-auto">
+<a class="nav-link" href="/">Home</a>
+<a class="nav-link" href="/predict">Predict</a>
+<a class="nav-link active" href="/performance">Performance</a>
+<a class="nav-link" href="/about">About</a>
+<a class="nav-link" href="/contact">Contact</a>
+</div>
+</div>
+</nav>
+
+<section class="performance-hero">
+<div class="container text-center">
+<h1 class="display-4 fw-bold">Model Performance</h1>
+<p class="lead mt-3">
+Evaluation results of all trained machine learning models.
+</p>
+</div>
+</section>
+
+<section class="py-5">
+<div class="container">
+
+<div class="row g-4">
+
+<div class="col-md-3">
+<div class="metric-card">
+<i class="bi bi-bullseye"></i>
+<h2>99.91%</h2>
+<p>Accuracy</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="metric-card">
+<i class="bi bi-shield-check"></i>
+<h2>95%</h2>
+<p>Recall</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="metric-card">
+<i class="bi bi-activity"></i>
+<h2>0.8636</h2>
+<p>F1 Score</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="metric-card">
+<i class="bi bi-graph-up"></i>
+<h2>0.9998</h2>
+<p>ROC-AUC</p>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section class="py-5 bg-light">
+<div class="container">
+
+<div class="winner-card">
+<div class="row align-items-center">
+
+<div class="col-lg-8">
+<h2 class="fw-bold">
+<i class="bi bi-award-fill"></i> Best Model Selected: XGBoost
+</h2>
+
+<p class="mt-3">
+XGBoost was selected as the best-performing model because it achieved the highest F1 score,
+excellent recall, strong ROC-AUC score, and very low overfitting gap.
+</p>
+</div>
+
+<div class="col-lg-4 text-lg-end">
+<h1 class="fw-bold">0.0009</h1>
+<p>Overfitting Gap</p>
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="py-5">
+<div class="container">
+
+<div class="text-center mb-5">
+<h2 class="fw-bold">Model Comparison Table</h2>
+<p class="text-muted">Performance comparison of all trained models</p>
+</div>
+
+<div class="table-card table-responsive">
+
+<table class="table table-hover align-middle">
+<thead class="table-dark">
+<tr>
+<th>Model</th>
+<th>Accuracy</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1 Score</th>
+<th>ROC-AUC</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td><strong>XGBoost</strong></td>
+<td>0.999060</td>
+<td>0.791667</td>
+<td>0.9500</td>
+<td>0.863636</td>
+<td>0.999804</td>
+<td><span class="badge-best">Best Model</span></td>
+</tr>
+
+<tr>
+<td>Random Forest</td>
+<td>0.999060</td>
+<td>0.818182</td>
+<td>0.9000</td>
+<td>0.857143</td>
+<td>0.999741</td>
+<td>Strong</td>
+</tr>
+
+<tr>
+<td>Extra Trees</td>
+<td>0.998747</td>
+<td>0.800000</td>
+<td>0.8000</td>
+<td>0.800000</td>
+<td>0.999827</td>
+<td>Good</td>
+</tr>
+
+<tr>
+<td>Decision Tree</td>
+<td>0.998433</td>
+<td>0.727273</td>
+<td>0.8000</td>
+<td>0.761905</td>
+<td>0.899529</td>
+<td>Good</td>
+</tr>
+
+<tr>
+<td>Gradient Boosting</td>
+<td>0.997650</td>
+<td>0.571429</td>
+<td>1.0000</td>
+<td>0.727273</td>
+<td>0.999788</td>
+<td>High Recall</td>
+</tr>
+
+<tr>
+<td>KNN</td>
+<td>0.997650</td>
+<td>0.575758</td>
+<td>0.9500</td>
+<td>0.716981</td>
+<td>0.999493</td>
+<td>Average</td>
+</tr>
+
+<tr>
+<td>AdaBoost</td>
+<td>0.994517</td>
+<td>0.358491</td>
+<td>0.9500</td>
+<td>0.520548</td>
+<td>0.999120</td>
+<td>Weak Precision</td>
+</tr>
+
+<tr>
+<td>Naive Bayes</td>
+<td>0.982297</td>
+<td>0.139535</td>
+<td>0.9000</td>
+<td>0.241611</td>
+<td>0.986445</td>
+<td>Weak</td>
+</tr>
+
+<tr>
+<td>Logistic Regression</td>
+<td>0.980887</td>
+<td>0.135714</td>
+<td>0.9500</td>
+<td>0.237500</td>
+<td>0.997234</td>
+<td>Baseline</td>
+</tr>
+
+</tbody>
+</table>
+
+</div>
+
+</div>
+</section>
+
+<section class="py-5 bg-light">
+<div class="container">
+
+<div class="row g-4">
+
+<div class="col-md-6">
+<div class="metric-card text-start">
+<h4 class="fw-bold">
+<i class="bi bi-check-circle-fill"></i> Cross Validation
+</h4>
+<p>
+Mean CV F1 Score: <strong>0.999725</strong>
+</p>
+<p>
+Standard Deviation: <strong>0.000169</strong>
+</p>
+<p class="text-muted">
+This shows that the model performs consistently across different training folds.
+</p>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="metric-card text-start">
+<h4 class="fw-bold">
+<i class="bi bi-exclamation-triangle-fill"></i> Overfitting Analysis
+</h4>
+<p>
+Training Accuracy: <strong>0.9999</strong>
+</p>
+<p>
+Testing Accuracy: <strong>0.9991</strong>
+</p>
+<p>
+Overfitting Gap: <strong>0.0009</strong>
+</p>
+<p class="text-muted">
+The very small gap indicates that the model generalizes well and is not overfitted.
+</p>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<footer class="footer">
+<p>© 2026 FraudShield AI | Model Performance Analysis</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/main.js"></script>
+
+</body>
+</html>
